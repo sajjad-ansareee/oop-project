@@ -1,0 +1,17 @@
+# Compiled binaries
+main
+*.o
+*.out
+
+# Build directories
+build/
+cmake-build-debug/
+cmake-build-debug-clang/
+
+# IDE specific files
+.idea/
+.vscode/
+
+# Local history or temp files
+*.swp
+*~
