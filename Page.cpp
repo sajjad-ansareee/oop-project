@@ -3,15 +3,17 @@
 #include <string>
 using namespace std;
 
+int Page::id_initializer=0;
+
 Page::Page(User *owner, string title): owner(owner), title(std::move(title)) {
 	this->id=id_initializer++;
 	cout<<"Page created successfully with id:"<<this->id<<endl;
 }
 
-int Page::id_initializer=0;
+Page::~Page()=default;
 
-bool Page::check_owner(int user_id) const {
-	if (this->owner->get_id()==user_id) {
+bool Page::verify_owner(const User *user) const {
+	if (this->owner->get_id()==user->get_id()) {
 		return true;
 	}
 	return false;
@@ -30,7 +32,7 @@ void Page::add_post(Post *post) {
 	this->posts.push_back(post);
 }
 
-void Page::like(User *user) {
+void Page::take_like(User *user) {
 	this->liked_by.push_back(user);
 }
 

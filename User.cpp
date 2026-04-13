@@ -4,10 +4,13 @@
 using namespace std;
 
 int User::id_initializer=0;
+
 User::User(string name): name(std::move(name)) {
 	this->id=id_initializer++;
 	cout<<"User created successfully with id:"<<this->id<<endl;
 }
+
+User::~User()=default;
 
 void User::display() const{
 	cout<<"Id: "<<this->id<<endl;
@@ -49,7 +52,7 @@ void User::add_liked_page(Page *page) {
 	this->liked_pages.push_back(page);
 }
 
-bool User::check_already_liked(int page_id) const{
+bool User::has_liked_page(int page_id) const{
 	for (int i=0;i<this->liked_pages.size();++i) {
 		if (page_id==this->liked_pages[i]->get_id()) {
 			return true;
@@ -58,7 +61,7 @@ bool User::check_already_liked(int page_id) const{
 	return false;
 }
 
-bool User::check_already_friend(int friend_id) const{
+bool User::has_friend(int friend_id) const{
 	for (int i=0;i<this->friends.size();++i) {
 		if (friend_id==this->friends[i]->get_id()) {
 			return true;

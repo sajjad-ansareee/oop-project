@@ -68,7 +68,7 @@ void App::like_post() const {
 		cout<<"Invalid id!"<<endl;
 		return;
 	}
-	if (this->posts[id]->like(this->current_user)) {
+	if (this->posts[id]->take_like(this->current_user)) {
 		cout<<"Successfully liked the post!"<<endl;
 	}
 	else {
@@ -91,7 +91,7 @@ void App::comment_on_post() const {
 		cout<<"Invalid Id!"<<endl;
 		return;
 	}
-	if (this->posts[id]->comment(text)) {
+	if (this->posts[id]->take_comment(text)) {
 		cout<<"Successfully commented!"<<endl;
 	}
 	else {
@@ -146,7 +146,7 @@ void App::add_friend() const {
 	if (id<0 || id>=this->users.size() || id==this->current_user->get_id()) {
 		cout<<"Invalid id!"<<endl;
 	}
-	else if (this->current_user->check_already_friend(id)) {
+	else if (this->current_user->has_friend(id)) {
 		cout<<"Already friends!"<<endl;
 	}
 	else {
@@ -161,11 +161,11 @@ void App::like_page() const {
 	if (id>=this->pages.size() || id<0) {
 		cout<<"Invalid id!"<<endl;
 	}
-	else if (this->current_user->check_already_liked(id)) {
+	else if (this->current_user->has_liked_page(id)) {
 		cout<<"Already Liked!"<<endl;
 	}
 	else {
-		this->pages[id]->like(this->current_user);
+		this->pages[id]->take_like(this->current_user);
 		this->current_user->add_liked_page(this->pages[id]);
 		cout<<"Successfully liked the page!"<<endl;
 	}
